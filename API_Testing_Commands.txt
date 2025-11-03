@@ -1,0 +1,63 @@
+🧠 Image Search App — API Testing (via cURL.exe)
+
+📍 1. Get Logged-In User
+curl.exe -X GET http://localhost:5000/auth/user --cookie "connect.sid=YOUR_SESSION_COOKIE"
+
+Expected Response:
+{
+  "ok": true,
+  "user": {
+    "name": "Sayli Kulkarni",
+    "email": "sayli@example.com"
+  }
+}
+
+🔍 2. Search for Images
+curl.exe -X POST http://localhost:5000/api/search ^
+-H "Content-Type: application/json" ^
+-d "{"term": "nature"}" ^
+--cookie "connect.sid=YOUR_SESSION_COOKIE"
+
+Expected Response:
+{
+  "ok": true,
+  "results": [
+    { "id": "1", "url": "https://..." },
+    { "id": "2", "url": "https://..." }
+  ]
+}
+
+🕓 3. View User’s Search History
+curl.exe -X GET http://localhost:5000/api/history --cookie "connect.sid=YOUR_SESSION_COOKIE"
+
+Expected Response:
+{
+  "ok": true,
+  "history": [
+    { "term": "nature", "timestamp": "2025-11-03T11:00:00Z" },
+    { "term": "technology", "timestamp": "2025-11-03T12:00:00Z" }
+  ]
+}
+
+📈 4. Get Top Search Terms
+curl.exe -X GET http://localhost:5000/api/top-searches --cookie "connect.sid=YOUR_SESSION_COOKIE"
+
+Expected Response:
+{
+  "ok": true,
+  "top": [
+    { "_id": "nature", "count": 5 },
+    { "_id": "ai", "count": 3 }
+  ]
+}
+
+🚪 5. Logout User
+curl.exe -X GET http://localhost:5000/auth/logout --cookie "connect.sid=YOUR_SESSION_COOKIE"
+
+Expected Response:
+{ "ok": true, "message": "Logged out" }
+
+📘 Notes:
+- Replace YOUR_SESSION_COOKIE with your real session cookie (if needed).
+- Tested using curl.exe in Command Prompt.
+- Works without Postman for assignment validation.
